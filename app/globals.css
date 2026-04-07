@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --amber:  #F59E0B;
+  --teal:   #14B8A6;
+  --coral:  #F43F5E;
+  --lime:   #84CC16;
+  --ink:    #0D0D14;
+  --ink-card: #13131F;
+  --cream:  #FFF8F0;
+}
+
+* { scroll-behavior: smooth; box-sizing: border-box; }
+
+body {
+  background-color: #0D0D14;
+  color: #FFF8F0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0D0D14; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#F59E0B, #F43F5E); border-radius: 4px; }
+
+/* ── Selection ── */
+::selection { background: rgba(245,158,11,0.35); color: #fff; }
+
+/* ── Glass ── */
+.glass {
+  background: rgba(19,19,31,0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245,158,11,0.15);
+}
+.glass-sm {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── Glows ── */
+.glow-amber  { box-shadow: 0 0 24px rgba(245,158,11,0.45), 0 0 60px rgba(245,158,11,0.15); }
+.glow-teal   { box-shadow: 0 0 24px rgba(20,184,166,0.45), 0 0 60px rgba(20,184,166,0.15); }
+.glow-coral  { box-shadow: 0 0 24px rgba(244,63,94,0.45),  0 0 60px rgba(244,63,94,0.15);  }
+
+/* ── Gradient text ── */
+.grad-text {
+  background: linear-gradient(120deg, #F59E0B 0%, #F43F5E 50%, #14B8A6 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradShift 6s ease infinite;
+}
+.grad-text-teal {
+  background: linear-gradient(120deg, #14B8A6, #84CC16);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-text-amber {
+  background: linear-gradient(120deg, #F59E0B, #F43F5E);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hero bg ── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 40%, rgba(245,158,11,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 60%, rgba(20,184,166,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(244,63,94,0.10) 0%, transparent 70%),
+    #0D0D14;
+}
+
+/* ── Dot grid ── */
+.dot-grid {
+  background-image: radial-gradient(rgba(245,158,11,0.18) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Section alt ── */
+.section-alt { background: linear-gradient(180deg, #0D0D14 0%, #13131F 50%, #0D0D14 100%); }
+
+/* ── Cards ── */
+.card-lift {
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+.card-lift:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 55px rgba(245,158,11,0.18);
+  border-color: rgba(245,158,11,0.40);
+}
+
+/* ── Skill badge ── */
+.skill-pill { transition: all 0.25s ease; }
+.skill-pill:hover { transform: scale(1.08); box-shadow: 0 0 18px rgba(20,184,166,0.4); }
+
+/* ── Cursor blink ── */
+.cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: #F43F5E;
+}
+
+/* ── Timeline gradient line ── */
+.timeline-bar { background: linear-gradient(180deg, #F59E0B, #F43F5E, #14B8A6); }
+
+/* ── Marquee ── */
+.marquee-track { display: flex; gap: 2.5rem; animation: marquee 18s linear infinite; }
+
+/* ── Keyframes ── */
+@keyframes gradShift   { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes blink       { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes float       { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-18px) rotate(4deg)} }
+@keyframes marquee     { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+@keyframes glowAmber   { 0%,100%{box-shadow:0 0 20px #F59E0B55} 50%{box-shadow:0 0 50px #F59E0BAA,0 0 90px #F43F5E44} }
